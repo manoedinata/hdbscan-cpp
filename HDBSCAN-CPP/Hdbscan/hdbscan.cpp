@@ -34,6 +34,8 @@ int Hdbscan::loadCsv(int numberOfValues, bool skipHeader) {
 
 	}
 	while (getline(file, line)) {      //Read through each line
+		if (line.find_first_not_of(" \t\r") == string::npos)
+			continue;
 		stringstream s(line);
 		vector<double> row;
 		currentAttributes = numberOfValues;
