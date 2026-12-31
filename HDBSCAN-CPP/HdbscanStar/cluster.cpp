@@ -45,10 +45,12 @@ void cluster::detachPoints(int numPoints, double level)
 
 void cluster::propagate()
 {
+	// The root needs this too: without child clusters it kept DBL_MAX, breaking outlier scores.
+	if (PropagatedLowestChildDeathLevel == std::numeric_limits<double>::max())
+		PropagatedLowestChildDeathLevel = _deathLevel;
+
 	if (Parent != NULL)
 	{
-		if (PropagatedLowestChildDeathLevel == std::numeric_limits<double>::max())
-			PropagatedLowestChildDeathLevel = _deathLevel;
 		if (PropagatedLowestChildDeathLevel < Parent->PropagatedLowestChildDeathLevel)
 			Parent->PropagatedLowestChildDeathLevel = PropagatedLowestChildDeathLevel;
 		if (!HasChildren)
