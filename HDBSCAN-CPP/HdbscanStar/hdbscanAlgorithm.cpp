@@ -436,7 +436,8 @@ std::vector<double> hdbscanStar::hdbscanAlgorithm::findMembershipScore(std::vect
 			double maxCoreDistance = *max_element(tempCoreDistances.begin(), tempCoreDistances.end());
 			for(int j=0; j<tempCoreDistances.size();j++)
 			{
-				prob[indices[j]] = ( maxCoreDistance - tempCoreDistances[j] ) / maxCoreDistance;
+				// All core distances are 0 when the points are identical: avoid 0/0.
+				prob[indices[j]] = maxCoreDistance > 0 ? ( maxCoreDistance - tempCoreDistances[j] ) / maxCoreDistance : 1;
 			}
 
 		}
