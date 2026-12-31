@@ -552,13 +552,12 @@ void hdbscanStar::hdbscanAlgorithm::calculateNumConstraintsSatisfied(
 	if (constraints.size() == 0)
 		return;
 
-	std::vector<cluster> parents;
-	std::vector<cluster> ::iterator it;
+	std::vector<cluster*> parents;
 	for (int label : newClusterLabels)
 	{
 		cluster* parent = clusters[label]->Parent;
-		if (parent != NULL && !(find(parents.begin(), parents.end(), *parent) != parents.end()))
-			parents.push_back(*parent);
+		if (parent != NULL && !(find(parents.begin(), parents.end(), parent) != parents.end()))
+			parents.push_back(parent);
 	}
 
 	for (hdbscanConstraint constraint : constraints)
@@ -575,26 +574,26 @@ void hdbscanStar::hdbscanAlgorithm::calculateNumConstraintsSatisfied(
 		{
 			if (labelA != 0 && find(newClusterLabels.begin(), newClusterLabels.end(), labelA) != newClusterLabels.end())
 				clusters[labelA]->addConstraintsSatisfied(1);
-			if (labelB != 0 && (find(newClusterLabels.begin(), newClusterLabels.end(), labelA) != newClusterLabels.end()))
+			if (labelB != 0 && (find(newClusterLabels.begin(), newClusterLabels.end(), labelB) != newClusterLabels.end()))
 				clusters[labelB]->addConstraintsSatisfied(1);
 			if (labelA == 0)
 			{
-				for (cluster parent : parents)
+				for (cluster* parent : parents)
 				{
-					if (parent.virtualChildClusterConstraintsPoint(constraint.getPointA()))
+					if (parent->virtualChildClusterConstraintsPoint(constraint.getPointA()))
 					{
-						parent.addVirtualChildConstraintsSatisfied(1);
+						parent->addVirtualChildConstraintsSatisfied(1);
 						break;
 					}
 				}
 			}
 			if (labelB == 0)
 			{
-				for (cluster parent : parents)
+				for (cluster* parent : parents)
 				{
-					if (parent.virtualChildClusterConstraintsPoint(constraint.getPointB()))
+					if (parent->virtualChildClusterConstraintsPoint(constraint.getPointB()))
 					{
-						parent.addVirtualChildConstraintsSatisfied(1);
+						parent->addVirtualChildConstraintsSatisfied(1);
 						break;
 					}
 				}
@@ -602,8 +601,8 @@ void hdbscanStar::hdbscanAlgorithm::calculateNumConstraintsSatisfied(
 		}
 	}
 
-	for (cluster parent : parents)
+	for (cluster* parent : parents)
 	{
-		parent.releaseVirtualChildCluster();
+		parent->releaseVirtualChildCluster();
 	}
 }
