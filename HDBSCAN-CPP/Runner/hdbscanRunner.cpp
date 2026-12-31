@@ -25,6 +25,11 @@ hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 		if (point.size() != parameters.dataset[0].size())
 			throw std::invalid_argument("all points must have the same number of dimensions");
 
+	for (hdbscanConstraint& constraint : parameters.constraints)
+		if (constraint.getPointA() < 0 || constraint.getPointA() >= numPoints ||
+			constraint.getPointB() < 0 || constraint.getPointB() >= numPoints)
+			throw std::invalid_argument("constraint point index out of range");
+
 	// The MST construction cannot handle an empty data set.
 	if (numPoints == 0)
 		return hdbscanResult({}, {}, {}, false);
