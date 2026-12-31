@@ -1,5 +1,7 @@
 #include "hdbscan.hpp"
 #include<iostream>
+#include<stdexcept>
+#include<string>
 #include<fstream>
 #include<sstream>
 #include<set>
@@ -33,14 +35,21 @@ int Hdbscan::loadCsv(int numberOfValues, bool skipHeader) {
 		getline(file, line);
 
 	}
+	int lineNumber = skipHeader ? 1 : 0;
 	while (getline(file, line)) {      //Read through each line
+		lineNumber++;
 		if (line.find_first_not_of(" \t\r") == string::npos)
 			continue;
 		stringstream s(line);
 		vector<double> row;
 		currentAttributes = numberOfValues;
 		while (getline(s, attribute, ',') && currentAttributes != 0) {
-			row.push_back(stod(attribute));
+			try {
+				row.push_back(stod(attribute));
+			}
+			catch (const std::exception&) {
+				throw std::invalid_argument(fileName + " line " + std::to_string(lineNumber) + ": not a number: '" + attribute + "'");
+			}
 			currentAttributes--;
 		}
 		dataset.push_back(row);
