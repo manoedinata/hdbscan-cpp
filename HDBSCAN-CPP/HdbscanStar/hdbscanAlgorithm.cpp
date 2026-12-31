@@ -395,27 +395,18 @@ std::vector<int> hdbscanStar::hdbscanAlgorithm::findProminentClusters(std::vecto
 	}
 	return flatPartitioning;
 }
-std::vector<double> hdbscanStar::hdbscanAlgorithm::findMembershipScore(std::vector<int> clusterids, std::vector<double> pointNoiseLevels)
+std::vector<double> hdbscanStar::hdbscanAlgorithm::findMembershipScore(std::vector<int> clusterids, std::vector<double> pointNoiseLevels, const std::vector<cluster*>& clusters)
 {
-	// HDBSCAN membership is lambda / lambda_max, where lambda = 1 / the distance level at which a
-	// point drops out of its cluster. Level 0 (duplicate points) counts as fully inside.
-	std::map<int, double> densestLevel;
-	for (size_t i = 0; i < clusterids.size(); i++)
-	{
-		double level = pointNoiseLevels[i];
-		if (level <= 0)
-			continue;
-		auto entry = densestLevel.insert({ clusterids[i], level }).first;
-		entry->second = std::min(entry->second, level);
-	}
-
+	// HDBSCAN membership is lambda / lambda_max, where lambda = 1 / distance level. lambda_max is
+	// reached where the cluster splits or empties; points that stay longer count as fully inside.
 	std::vector<double> prob(clusterids.size(), 0);
 	for (size_t i = 0; i < clusterids.size(); i++)
 	{
 		if (clusterids[i] == 0)
 			continue;
+		double death = clusters[clusterids[i]]->getDeathLevel();
 		double level = pointNoiseLevels[i];
-		prob[i] = level <= 0 ? 1 : densestLevel[clusterids[i]] / level;
+		prob[i] = level <= death ? 1 : death / level;
 	}
 	return prob;
 }

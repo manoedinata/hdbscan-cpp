@@ -46,5 +46,6 @@ public:
 	void releaseVirtualChildCluster();
 
 	int getClusterId();
+	double getDeathLevel() const { return _deathLevel; }
 
 };
