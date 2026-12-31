@@ -1,3 +1,4 @@
+#include <stdexcept>
 #include "hdbscanRunner.hpp"
 #include "hdbscanResult.hpp"
 #include "hdbscanParameters.hpp"
@@ -12,6 +13,9 @@ using namespace hdbscanStar;
 
 hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 	int numPoints = parameters.dataset.size() != 0 ? parameters.dataset.size() : parameters.distances.size();
+
+	if (parameters.minPoints < 1)
+		throw std::invalid_argument("minPoints must be at least 1");
 
 	// The MST construction cannot handle an empty data set.
 	if (numPoints == 0)
