@@ -13,6 +13,10 @@ using namespace hdbscanStar;
 hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 	int numPoints = parameters.dataset.size() != 0 ? parameters.dataset.size() : parameters.distances.size();
 
+	// The MST construction cannot handle an empty data set.
+	if (numPoints == 0)
+		return hdbscanResult({}, {}, {}, false);
+
 	hdbscanAlgorithm algorithm;
 	hdbscanResult result;
 	if (parameters.distances.size() == 0) {
