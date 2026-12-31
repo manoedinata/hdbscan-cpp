@@ -50,6 +50,18 @@ If you want to use it , have a look at the example and use it.
 
 
 
+### Use as a ROS 2 package
+
+Put this repository under your workspace `src/` and build with `colcon build`.
+
+In your package, add `<depend>hdbscan_cpp</depend>` to `package.xml`, and to `CMakeLists.txt`:
+```
+find_package(hdbscan_cpp REQUIRED)
+target_link_libraries(your_node hdbscan_cpp::hdbscan_cpp)
+```
+
+Then `#include "Hdbscan/hdbscan.hpp"`.
+
 ### Outlier Detection
 The HDBSCAN clusterer objects also support the GLOSH outlier detection algorithm. After fitting the clusterer to 
 data the outlier scores can be accessed via the `outlierScores_` from the `Hdbscan` Object. The result is a vector of score values,
