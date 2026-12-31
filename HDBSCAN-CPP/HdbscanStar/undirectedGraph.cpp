@@ -37,7 +37,7 @@ void undirectedGraph::quicksortByEdgeWeight()
 }
 int undirectedGraph::selectPivotIndex(int startIndex, int endIndex)
 {
-	if (startIndex - endIndex <= 1)
+	if (endIndex - startIndex <= 1)
 		return startIndex;
 
 	double first = _edgeWeights[startIndex];
