@@ -21,6 +21,10 @@ hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 	if (!metric.empty() && metric != "Euclidean" && metric != "Manhattan")
 		throw std::invalid_argument("unknown distance metric: " + metric);
 
+	for (const auto& point : parameters.dataset)
+		if (point.size() != parameters.dataset[0].size())
+			throw std::invalid_argument("all points must have the same number of dimensions");
+
 	// The MST construction cannot handle an empty data set.
 	if (numPoints == 0)
 		return hdbscanResult({}, {}, {}, false);
