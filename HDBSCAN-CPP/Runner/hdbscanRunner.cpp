@@ -84,5 +84,9 @@ hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 		pointLastClusters,
 		coreDistances);
 
+	// Allocated by computeHierarchyAndClusterTree; nothing in the result points to them.
+	for (cluster* c : clusters)
+		delete c;
+
 	return hdbscanResult(prominentClusters, scores, membershipProbabilities,  infiniteStability);
 }
