@@ -59,7 +59,7 @@ hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 			}
 		}
 
-		parameters.distances = distances;
+		parameters.distances = std::move(distances);
 	}
 
 	std::vector <double> coreDistances = algorithm.calculateCoreDistances(

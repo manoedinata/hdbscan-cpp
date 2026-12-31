@@ -13,7 +13,7 @@
 #include"hdbscanAlgorithm.hpp"
 
 
-std::vector<double> hdbscanStar::hdbscanAlgorithm::calculateCoreDistances(std::vector<std::vector<double>> distances, int k)
+std::vector<double> hdbscanStar::hdbscanAlgorithm::calculateCoreDistances(const std::vector<std::vector<double>>& distances, int k)
 {
 	int length = distances.size();
 
@@ -61,7 +61,7 @@ std::vector<double> hdbscanStar::hdbscanAlgorithm::calculateCoreDistances(std::v
 	}
 	return coreDistances;
 }
-undirectedGraph hdbscanStar::hdbscanAlgorithm::constructMst(std::vector<std::vector<double>> distances, std::vector<double> coreDistances, bool selfEdges)
+undirectedGraph hdbscanStar::hdbscanAlgorithm::constructMst(const std::vector<std::vector<double>>& distances, std::vector<double> coreDistances, bool selfEdges)
 {
 	int length = distances.size();
 	int selfEdgeCapacity = 0;

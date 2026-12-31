@@ -21,9 +21,9 @@ namespace hdbscanStar
 		/// <param name="distances">A vector of vectors where index [i][j] indicates the jth attribute of data point i</param>
 		/// <param name="k">Each point's core distance will be it's distance to the kth nearest neighbor</param>
 		/// <returns> An array of core distances</returns>
-		static std::vector<double> calculateCoreDistances(std::vector<std::vector<double>> distances, int k);
+		static std::vector<double> calculateCoreDistances(const std::vector<std::vector<double>>& distances, int k);
 		
-		static undirectedGraph constructMst(std::vector<std::vector<double>> distances, std::vector<double> coreDistances, bool selfEdges);
+		static undirectedGraph constructMst(const std::vector<std::vector<double>>& distances, std::vector<double> coreDistances, bool selfEdges);
 		
 	
 		/// <summary>
