@@ -39,7 +39,7 @@ namespace hdbscanStar
 		
 		static std::vector<int> findProminentClusters(std::vector<cluster*> &clusters, std::vector<std::vector<int>> &hierarchy, int numPoints);
 
-		static std::vector<double> findMembershipScore(std::vector<int> clusterids, std::vector<double> coreDistances);
+		static std::vector<double> findMembershipScore(std::vector<int> clusterids, std::vector<double> pointNoiseLevels);
 		
 		static bool propagateTree(std::vector<cluster*> &sclusters);
 		

@@ -395,57 +395,29 @@ std::vector<int> hdbscanStar::hdbscanAlgorithm::findProminentClusters(std::vecto
 	}
 	return flatPartitioning;
 }
-std::vector<double> hdbscanStar::hdbscanAlgorithm::findMembershipScore(std::vector<int> clusterids, std::vector<double> coreDistances)
+std::vector<double> hdbscanStar::hdbscanAlgorithm::findMembershipScore(std::vector<int> clusterids, std::vector<double> pointNoiseLevels)
 {
-	
-	int length = clusterids.size();
-	std::vector<double> prob(length, std::numeric_limits<double>::max());
-	int i=0;
-	
-	while(i<length)
+	// HDBSCAN membership is lambda / lambda_max, where lambda = 1 / the distance level at which a
+	// point drops out of its cluster. Level 0 (duplicate points) counts as fully inside.
+	std::map<int, double> densestLevel;
+	for (size_t i = 0; i < clusterids.size(); i++)
 	{
-		if(prob[i]==std::numeric_limits<double>::max())
-		{
-			
-			int clusterno = clusterids[i];
-			std::vector<int>::iterator iter = clusterids.begin()+i;
-			std::vector<int> indices;
-			while ((iter = std::find(iter, clusterids.end(), clusterno)) != clusterids.end())
-			{
-				
-				indices.push_back(distance(clusterids.begin(), iter));
-				iter++;
-				if(iter==clusterids.end())
-					break;
+		double level = pointNoiseLevels[i];
+		if (level <= 0)
+			continue;
+		auto entry = densestLevel.insert({ clusterids[i], level }).first;
+		entry->second = std::min(entry->second, level);
+	}
 
-			}
-			if(clusterno==0)
-			{
-				for(int j=0; j<indices.size();j++)
-				{
-					prob[indices[j]] = 0;
-				}
-				i++;
-				continue;
-			}
-			std::vector<double> tempCoreDistances(indices.size());
-			for(int j=0; j<indices.size();j++)
-			{
-				tempCoreDistances[j] = coreDistances[indices[j]];
-			}
-			double maxCoreDistance = *max_element(tempCoreDistances.begin(), tempCoreDistances.end());
-			for(int j=0; j<tempCoreDistances.size();j++)
-			{
-				// All core distances are 0 when the points are identical: avoid 0/0.
-				prob[indices[j]] = maxCoreDistance > 0 ? ( maxCoreDistance - tempCoreDistances[j] ) / maxCoreDistance : 1;
-			}
-
-		}
-		
-		i++;
+	std::vector<double> prob(clusterids.size(), 0);
+	for (size_t i = 0; i < clusterids.size(); i++)
+	{
+		if (clusterids[i] == 0)
+			continue;
+		double level = pointNoiseLevels[i];
+		prob[i] = level <= 0 ? 1 : densestLevel[clusterids[i]] / level;
 	}
 	return prob;
-	
 }
 
 bool hdbscanStar::hdbscanAlgorithm::propagateTree(std::vector<cluster*>& clusters)

@@ -89,7 +89,7 @@ hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 	bool infiniteStability = algorithm.propagateTree(clusters);
 
 	std::vector<int> prominentClusters = algorithm.findProminentClusters(clusters, hierarchy, numPoints);
-	std::vector<double> membershipProbabilities = algorithm.findMembershipScore(prominentClusters, coreDistances);
+	std::vector<double> membershipProbabilities = algorithm.findMembershipScore(prominentClusters, pointNoiseLevels);
 	std::vector<outlierScore> scores = algorithm.calculateOutlierScores(
 		clusters,
 		pointNoiseLevels,
