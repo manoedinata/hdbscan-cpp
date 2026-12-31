@@ -1,4 +1,5 @@
 #pragma once
+#include <atomic>
 #include <set>
 #include <vector>
 #include <limits>
@@ -15,7 +16,7 @@ private:
 	int _numConstraintsSatisfied;
 	int _propagatedNumConstraintsSatisfied;
 	std::set<int> _virtualChildCluster;
-	static int counter;
+	static std::atomic<int> counter;
 
 public:
 	std::vector<cluster*> PropagatedDescendants;

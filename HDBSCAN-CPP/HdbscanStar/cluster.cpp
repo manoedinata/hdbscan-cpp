@@ -1,6 +1,6 @@
 #include"cluster.hpp"
 #include <iostream>
-int cluster::counter = 0;
+std::atomic<int> cluster::counter{0};
 cluster::cluster()
 {
 
