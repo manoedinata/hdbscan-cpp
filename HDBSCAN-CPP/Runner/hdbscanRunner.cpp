@@ -17,6 +17,10 @@ hdbscanResult hdbscanRunner::run(hdbscanParameters parameters) {
 	if (parameters.minPoints < 1)
 		throw std::invalid_argument("minPoints must be at least 1");
 
+	const std::string& metric = parameters.distanceFunction;
+	if (!metric.empty() && metric != "Euclidean" && metric != "Manhattan")
+		throw std::invalid_argument("unknown distance metric: " + metric);
+
 	// The MST construction cannot handle an empty data set.
 	if (numPoints == 0)
 		return hdbscanResult({}, {}, {}, false);
